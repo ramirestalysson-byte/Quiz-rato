@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TROLLAGEM INFINITA 😂</title>
+<style>
+:root{--bg:#100d20;--panel:#211a38;--pink:#ff4fa3;--yellow:#ffe66d;--cyan:#61e7ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,Arial,sans-serif;color:#fff;background:radial-gradient(circle at 15% 10%,#39205e 0,transparent 35%),radial-gradient(circle at 90% 80%,#153d57 0,transparent 30%),var(--bg);display:grid;place-items:center;padding:22px}
+main{width:min(760px,100%);text-align:center}
+.tag{display:inline-block;padding:7px 13px;border:1px solid #ffffff30;border-radius:99px;color:var(--cyan);font-size:.82rem;letter-spacing:.12em}
+h1{font-size:clamp(2.3rem,8vw,5rem);line-height:1;margin:20px 0 10px;text-shadow:0 5px 0 #9a2873}
+h1 span{color:var(--yellow)}
+.sub{color:#d8d1ec;margin:0 auto 25px;max-width:520px}
+.panel{background:#211a38d9;border:1px solid #ffffff20;border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:0 20px 60px #0007}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+button{border:0;border-radius:16px;padding:17px 12px;font-size:1rem;font-weight:800;color:#171126;background:var(--yellow);cursor:pointer;transition:transform .15s,filter .15s;min-height:76px}
+button:hover{transform:translateY(-3px);filter:brightness(1.08)}
+button:active{transform:scale(.97)}
+button.pink{background:var(--pink);color:white}
+button.blue{background:var(--cyan)}
+button.purple{background:#b99aff}
+#message{min-height:76px;display:grid;place-items:center;margin:20px 0 0;padding:15px;border:1px dashed #ffffff45;border-radius:16px;color:var(--yellow);font-size:1.25rem;font-weight:800}
+.note{font-size:.82rem;color:#bcb4d2;margin:16px 0 0}
+footer{color:#a9a1bd;font-size:.8rem;margin-top:18px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}button{min-height:62px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="tag">⚠️ ÁREA DE ZOEIRA</div>
+  <h1>TROLLAGEM <span>INFINITA</span> 😂</h1>
+  <p class="sub">Escolhe um botão e veja a bagunça acontecer. Use com amigos que também curtem uma brincadeira!</p>
+  <section class="panel">
+    <div class="grid">
+      <button onclick="sound('bruh')">🗿 Som BRUH</button>
+      <button class="pink" onclick="sound('laugh')">🤣 Risada de meme</button>
+      <button class="blue" onclick="sound('alarm')">🚨 Alerta dramático</button>
+      <button class="purple" onclick="sound('boing')">🤪 Som de mola</button>
+      <button class="pink" onclick="prank()">🎲 Mensagem aleatória</button>
+      <button onclick="stopSound()">🔇 Parar som</button>
+    </div>
+    <div id="message" role="status" aria-live="polite">Clica em algum botão aí 👀</div>
+    <p class="note">Os efeitos sonoros são sintetizados pelo próprio navegador. Não precisa baixar áudio.</p>
+  </section>
+  <footer>Feito para diversão • Sem cadastro • Sem pagamento</footer>
+</main>
+<script>
+let ctx, active=[];
+function audio(){if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();return ctx}
+function tone(freq,start,duration,type='sine',volume=.16,endFreq=null){
+ const c=audio(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(freq,c.currentTime+start);
+ if(endFreq)o.frequency.exponentialRampToValueAtTime(endFreq,c.currentTime+start+duration);
+ g.gain.setValueAtTime(.0001,c.currentTime+start);g.gain.exponentialRampToValueAtTime(volume,c.currentTime+start+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+start+duration);
+ o.connect(g);g.connect(c.destination);o.start(c.currentTime+start);o.stop(c.currentTime+start+duration+.03);active.push(o);
+}
+function sound(kind){
+ stopSound();const m=document.getElementById('message');
+ if(kind==='bruh'){m.textContent='🗿 BRUUUUH';tone(180,0,.45,'sawtooth',.18,75);tone(110,.42,.55,'triangle',.15,65)}
+ if(kind==='laugh'){m.textContent='🤣 HA HA HA!';[0,0.18,.36,.54,.72].forEach((t,i)=>tone(480+(i%2)*100,t,.13,'square',.08))}
+ if(kind==='alarm'){m.textContent='🚨 ATENÇÃO: ZOEIRA DETECTADA!';[0,.28,.56,.84].forEach((t,i)=>tone(i%2?620:880,t,.22,'sawtooth',.12))}
+ if(kind==='boing'){m.textContent='🤪 BOOOOING!';tone(260,0,.65,'sine',.2,900);tone(500,.18,.5,'triangle',.1,180)}
+}
+function prank(){
+ const msgs=['Você acaba de ser oficialmente trollado 😂','O meme foi mais forte que você 🗿','Erro 404: seriedade não encontrada 🤣','Parabéns! Você ganhou… NADA! 🎉','Seu nível de zoeira subiu +100 XP'];
+ document.getElementById('message').textContent=msgs[Math.floor(Math.random()*msgs.length)];
+ sound('boing');
+}
+function stopSound(){if(ctx){active.forEach(o=>{try{o.stop()}catch(e){}});active=[]} }
+</script>
+</body>
+</html>
